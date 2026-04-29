@@ -21,6 +21,10 @@ apt-get update
 packages=(
   bash-completion
   dbus-x11
+  fontconfig
+  fonts-noto-cjk
+  fonts-noto-color-emoji
+  fonts-wqy-microhei
   gettext-base
   git
   google-chrome-stable
@@ -59,7 +63,8 @@ apt-get install -y --no-install-recommends "${packages[@]}" || {
   apt-get install -y --fix-missing --no-install-recommends "${packages[@]}"
 }
 
-locale-gen en_US.UTF-8
+locale-gen en_US.UTF-8 zh_CN.UTF-8
+fc-cache -f
 ln -sf /usr/bin/google-chrome-stable /usr/local/bin/browser
 rm -f /tmp/obsidian.deb /tmp/code-server.deb
 rm -rf /var/lib/apt/lists/*
