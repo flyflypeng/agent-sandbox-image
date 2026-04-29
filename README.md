@@ -1,6 +1,8 @@
 # Agent Sandbox Image
 
-一个完全开源的 all-in-one Agent 运行环境容器镜像。项目目标是对标 `agent-infra/sandbox` 的 AIO Sandbox 体验，在公开 Dockerfile 与运行资产的前提下，提供浏览器、远程桌面、Web IDE、Jupyter、Web Terminal、MCP 与轻量兼容 API。
+Agent Sandbox Image 是一个完全开源的为 Claw 系列 Agent 量身设计的运行环境容器镜像，用户可以将自己的Claw Agent运行在该容器镜像对应的运行环境中，对标 [agent-infra/sandbox](https://github.com/agent-infra/sandbox) 的 AIO Sandbox 沙箱环境体验，提供浏览器、远程桌面、Web IDE、Jupyter、Web Terminal、MCP 与轻量兼容 API。
+
+提供完全开源的 Dockerfile 容器镜像构建文件，支持用户灵活自定义 Agent Sandbox Image 容器镜像中内置的组件和服务。
 
 > [!NOTE]
 > 当前版本是最小可用镜像：基础服务、Web 入口和 MCP/浏览器工具链可用；官方镜像中未公开源码的完整 `/v1` Sandbox API 仍以轻量兼容实现替代。
@@ -79,7 +81,7 @@ docker run --rm -d \
 └── README-en.md
 ```
 
-Dockerfile 只负责镜像阶段、依赖安装、资产拷贝、权限设置和入口声明；脚本与配置均独立维护，构建时按需复制进镜像。
+Dockerfile 只负责镜像阶段、依赖安装、资源拷贝、权限设置和入口声明；脚本与配置均独立维护，构建时按需复制进镜像。
 
 ## 镜像构建设计
 
@@ -150,7 +152,7 @@ entrypoint.sh -> tini -> supervisord -> runtime services
 
 ## 与 AIO Sandbox 的兼容范围
 
-本项目对齐参考项目 `/home/flyflypeng/AI/sandbox/aio-sandbox` 的运行约定，包括用户、目录、端口和常见环境变量。当前最小可用版本已提供：
+本项目对齐参考项目 [agent-infra/sandbox](https://github.com/agent-infra/sandbox) 的运行约定，包括用户、目录、端口和常见环境变量。当前最小可用版本已提供：
 
 - Dashboard 统一入口
 - noVNC GUI 桌面
@@ -204,4 +206,4 @@ curl -X POST http://localhost:8080/mcp \
 - 增加自动化 smoke test
 - 提供 GitHub Actions 镜像构建与发布流程
 - 增加可选工具包层，如文档解析、云存储 CLI、更多 MCP server
-- 提供 docker-compose 示例
+- [x] 提供 docker-compose 示例
